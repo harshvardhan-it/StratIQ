@@ -1,6 +1,5 @@
 # STRATIQ
 
-![STRATIQ logo](frontend/public/stratiq-logo.png)
 
 ![STRATIQ dashboard banner](docs/assets/readme-banner.png)
 
