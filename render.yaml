@@ -1,6 +1,6 @@
 services:
   # ---------------------------------------------------------------------------
-  # API: separate web service, persistent volume for uploads, health check.
+  # API: separate web service, health check. Free staging: uploads are ephemeral.
   # ---------------------------------------------------------------------------
   - type: web
     name: stratiq-api
@@ -8,10 +8,6 @@ services:
     buildCommand: pip install -r backend/requirements.txt
     startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health/ready
-    disk:
-      name: stratiq-uploads
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: APP_ENV
         value: production
@@ -20,7 +16,7 @@ services:
       - key: DB_NAME
         value: neurosync
       - key: UPLOAD_DIR
-        value: /var/data/uploads
+        value: /tmp/uploads
       - key: MONGODB_URI
         sync: false
       - key: SECRET_KEY
