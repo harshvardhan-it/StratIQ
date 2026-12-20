@@ -30,7 +30,7 @@ services:
       - key: NIM_BASE_URL
         value: https://integrate.api.nvidia.com/v1
       - key: NIM_MODEL
-        value: nvidia/nemotron-3-ultra
+        value: qwen/qwen4-35b-a3b
       - key: NIM_TIMEOUT_SECONDS
         value: "60"
       # Set this to the exact static-site URL, e.g. https://stratiq-web.onrender.com

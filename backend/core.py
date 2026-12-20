@@ -43,7 +43,7 @@ class Settings(BaseSettings):
 
     nim_api_key: str = ""
     nim_base_url: str = "https://integrate.api.nvidia.com/v1"
-    nim_model: str = "nvidia/nemotron-3-ultra"
+    nim_model: str = "qwen/qwen4-35b-a3b"
     nim_timeout_seconds: int = 60
 
     max_upload_mb: int = 10
