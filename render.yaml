@@ -1,0 +1,71 @@
+services:
+  # ---------------------------------------------------------------------------
+  # API: separate web service, persistent volume for uploads, health check.
+  # ---------------------------------------------------------------------------
+  - type: web
+    name: stratiq-api
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health/ready
+    disks:
+      - name: stratiq-uploads
+        mountPath: /var/data
+        sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DB_NAME
+        value: neurosync
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: MONGODB_URI
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: NIM_API_KEY
+        sync: false
+      - key: NIM_BASE_URL
+        value: https://integrate.api.nvidia.com/v1
+      - key: NIM_MODEL
+        value: nvidia/nemotron-3-ultra
+      - key: NIM_TIMEOUT_SECONDS
+        value: "60"
+      # Set this to the exact static-site URL, e.g. https://stratiq-web.onrender.com
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: MAX_UPLOAD_MB
+        value: "10"
+      - key: MAX_ROWS
+        value: "250000"
+      - key: MAX_COLUMNS
+        value: "200"
+      - key: MAX_CELLS
+        value: "5000000"
+      - key: AI_MAX_MESSAGE_LENGTH
+        value: "4000"
+      # Email verification is required before public launch. Keep false for
+      # the internal/staging deployment until an email provider is configured.
+      - key: EMAIL_VERIFICATION_REQUIRED
+        value: "false"
+
+  # ---------------------------------------------------------------------------
+  # Frontend: static build. postbuild copies index.html to 404.html for SPA
+  # deep links. If your Render plan does not serve 404.html, add a rewrite
+  # /* -> /index.html in the static service settings.
+  # ---------------------------------------------------------------------------
+  - type: web
+    name: stratiq-web
+    runtime: static
+    buildCommand: cd frontend && npm ci && npm run build
+    publishPath: frontend/dist
+    envVars:
+      # Must match the deployed API origin exactly (no trailing slash).
+      - key: VITE_API_URL
+        sync: false

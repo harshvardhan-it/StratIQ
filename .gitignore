@@ -1,0 +1,12 @@
+.env
+.env.local
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+uploads/
+backups/
+frontend/dist/
+node_modules/
+neurosync.db
