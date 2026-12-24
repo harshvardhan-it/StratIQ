@@ -16,6 +16,8 @@
   <a href="https://github.com/harshvardhan-it/StratIQ">Source Code</a>
 </p>
 
+**Instagram project post:** [View on Instagram](https://www.instagram.com/p/DhKANb9A96a/)
+
 ---
 
 ## Overview
